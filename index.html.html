@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Consulta Ortopédica - Ombro</title>
+<style>
+:root{
+  --bg:#eef3f6;--card:#ffffff;--ink:#24313a;--muted:#667782;--primary:#365a6d;--primary2:#4f788e;--accent:#dfeaf0;--line:#cbd9df;--ok:#e8f2ec;--danger:#fff2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.35}
+header{background:linear-gradient(135deg,var(--primary),#213b49);color:#fff;padding:18px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+header h1{font-size:20px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.5px}
+header p{margin:0;font-size:13px;opacity:.92}
+main{max-width:1050px;margin:16px auto;padding:0 12px 36px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;box-shadow:0 2px 10px rgba(34,55,70,.06);overflow:hidden}
+.section-title{background:var(--primary);color:#fff;padding:10px 14px;font-weight:bold;text-transform:uppercase;font-size:14px;letter-spacing:.4px}
+.section-body{padding:12px}
+.subsection{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fbfdfe;overflow:hidden}
+.subhead{padding:10px 12px;background:var(--accent);font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;font-size:13px;color:#263d49}
+.subhead span:last-child{font-size:16px;color:var(--primary)}
+.subbody{padding:11px 12px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.btnopt{border:1px solid var(--line);background:#fff;color:#26343c;border-radius:9px;padding:9px 10px;text-align:left;font-size:13px;cursor:pointer;min-height:38px;transition:.15s}
+.btnopt:hover{border-color:var(--primary2);background:#f5fafc}
+.btnopt.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btnopt.warn.active{background:#8b5e34;border-color:#8b5e34}
+.btnopt.red.active{background:#8d3a3a;border-color:#8d3a3a}
+label{font-weight:bold;font-size:13px;color:#344650;margin-top:8px;display:block}
+textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:#fff;color:#222;margin-top:6px;font-family:Arial,Helvetica,sans-serif}
+textarea{min-height:54px;resize:vertical}
+.note{font-size:12px;color:var(--muted);margin:5px 0 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;bottom:0;background:rgba(238,243,246,.94);padding:10px 0;backdrop-filter:blur(3px)}
+.action{border:0;border-radius:10px;background:var(--primary);color:#fff;padding:11px 14px;font-weight:bold;cursor:pointer;font-size:14px}
+.action.secondary{background:#6c7c84}.action.danger{background:#8d3a3a}.action:hover{filter:brightness(1.05)}
+.output{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:220px;font-size:14px;line-height:1.45}
+.smalltitle{font-size:12px;color:#52636d;font-weight:bold;margin:12px 0 6px;text-transform:uppercase;border-left:4px solid var(--primary2);padding-left:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.two{grid-template-columns:1fr}header h1{font-size:17px}.grid{grid-template-columns:1fr}.actions{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Primeira Consulta - Ombro</h1>
+  <p>Modelo prático para anamnese, exame físico e evolução ortopédica</p>
+</header>
+<main>
+
+<section class="section">
+  <div class="section-title">Parte 01 - Anamnese</div>
+  <div class="section-body">
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>1. Queixa principal</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="queixa">
+        <button class="btnopt">Dor no ombro</button><button class="btnopt">Dor anterolateral</button><button class="btnopt">Dor superior / acromioclavicular</button><button class="btnopt">Dor posterior</button>
+        <button class="btnopt">Dor irradiada para braço</button><button class="btnopt">Perda de força</button><button class="btnopt">Limitação de mobilidade</button><button class="btnopt">Estalidos / crepitação</button>
+        <button class="btnopt">Sensação de instabilidade</button><button class="btnopt">Episódio de luxação</button><button class="btnopt">Deformidade / elevação da clavícula distal</button>
+      </div>
+      <label>Observações da queixa principal</label><textarea data-obs="queixa" data-suggestion="Ex.: dor no ombro direito há [tempo], com piora para elevação do membro e atividades acima da cabeça.">Ex.: dor no ombro direito há [tempo], com piora para elevação do membro e atividades acima da cabeça.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>2. Há quanto tempo?</span><span>−</span></div><div class="subbody">
+      <input data-field="tempo" placeholder="Ex.: há 3 meses / há 2 semanas / desde trauma em..." />
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>3. Início</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="inicio"><button class="btnopt">Súbito após esforço</button><button class="btnopt">Insidioso / gradual</button><button class="btnopt">Após trauma</button><button class="btnopt">Após queda sobre o ombro</button><button class="btnopt">Após episódio de luxação</button><button class="btnopt">Pós-operatório</button></div>
+      <label>Observações do início</label><textarea data-obs="inicio" data-suggestion="Ex.: início após queda com trauma direto no ombro / após movimento de abdução e rotação externa.">Ex.: início após queda com trauma direto no ombro / após movimento de abdução e rotação externa.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>4. Características e sintomas associados</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="sintomas"><button class="btnopt">Dor mecânica</button><button class="btnopt">Dor noturna</button><button class="btnopt">Dor ao deitar sobre o ombro</button><button class="btnopt">Dor acima da cabeça</button><button class="btnopt">Arco doloroso</button><button class="btnopt">Fraqueza para elevação</button><button class="btnopt">Rigidez</button><button class="btnopt">Parestesia / dormência</button><button class="btnopt">Crepitação</button><button class="btnopt">Sensação de falseio / saída do lugar</button></div>
+      <label>Observações dos sintomas</label><textarea data-obs="sintomas" data-suggestion="Ex.: refere dor noturna e dificuldade para pentear cabelo, vestir camisa e elevar objetos.">Ex.: refere dor noturna e dificuldade para pentear cabelo, vestir camisa e elevar objetos.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>5. Fatores de melhora e piora</span><span>−</span></div><div class="subbody">
+      <div class="smalltitle">Melhora</div><div class="grid" data-group="melhora"><button class="btnopt">Repouso</button><button class="btnopt">Medicação</button><button class="btnopt">Gelo</button><button class="btnopt">Calor local</button><button class="btnopt">Fisioterapia</button><button class="btnopt">Infiltração prévia</button></div>
+      <div class="smalltitle">Piora</div><div class="grid" data-group="piora"><button class="btnopt">Elevação do braço</button><button class="btnopt">Atividades acima da cabeça</button><button class="btnopt">Rotação externa</button><button class="btnopt">Rotação interna / mão nas costas</button><button class="btnopt">Carregar peso</button><button class="btnopt">Dormir sobre o ombro</button><button class="btnopt">Esporte / academia</button></div>
+      <label>Outras informações</label><textarea data-obs="fatores" data-suggestion="Ex.: piora para abdução acima de 90° e ao dormir em decúbito lateral sobre o lado acometido.">Ex.: piora para abdução acima de 90° e ao dormir em decúbito lateral sobre o lado acometido.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>6. Red flags / sinais de alerta</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="redflags"><button class="btnopt">Ausência de red flags</button><button class="btnopt red">Febre</button><button class="btnopt red">Perda ponderal</button><button class="btnopt red">Dor noturna progressiva</button><button class="btnopt red">História oncológica</button><button class="btnopt red">Déficit neurológico progressivo</button><button class="btnopt red">Trauma de alta energia</button></div>
+      <label>Observações de red flags</label><textarea data-obs="redflags" data-suggestion="Ex.: nega febre, perda ponderal, sintomas sistêmicos ou déficit neurológico progressivo.">Ex.: nega febre, perda ponderal, sintomas sistêmicos ou déficit neurológico progressivo.</textarea>
+    </div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">Parte 02 - Antecedentes e tratamentos prévios</div>
+  <div class="section-body two">
+    <div><label>Alergias medicamentosas / corantes</label><div class="grid" data-group="alergias"><button class="btnopt">Nega</button></div><textarea data-obs="alergias" data-suggestion="Descrever alergias, se houver.">Descrever alergias, se houver.</textarea></div>
+    <div><label>Comorbidades</label><div class="grid" data-group="comorbidades"><button class="btnopt">Nega</button><button class="btnopt">Diabetes</button><button class="btnopt">HAS</button><button class="btnopt">Doença reumatológica</button></div><textarea data-obs="comorbidades" data-suggestion="Descrever comorbidades relevantes.">Descrever comorbidades relevantes.</textarea></div>
+    <div><label>Medicamentos em uso</label><div class="grid" data-group="medicamentos"><button class="btnopt">Nega</button><button class="btnopt">Anticoagulante</button><button class="btnopt">Corticoide</button><button class="btnopt">Analgésicos / AINEs</button></div><textarea data-obs="medicamentos" data-suggestion="Listar medicamentos em uso.">Listar medicamentos em uso.</textarea></div>
+    <div><label>Cirurgias prévias</label><div class="grid" data-group="cirurgias"><button class="btnopt">Nega</button><button class="btnopt">Cirurgia prévia no ombro</button><button class="btnopt">Cirurgia cervical</button></div><textarea data-obs="cirurgias" data-suggestion="Descrever cirurgias prévias e lateralidade.">Descrever cirurgias prévias e lateralidade.</textarea></div>
+    <div><label>Tratamentos prévios</label><div class="grid" data-group="tratprev"><button class="btnopt">Nega tratamentos prévios</button><button class="btnopt">Fisioterapia</button><button class="btnopt">Medicações</button><button class="btnopt">Infiltração</button><button class="btnopt">Imobilização</button></div><textarea data-obs="tratprev" data-suggestion="Descrever tratamentos prévios, resposta clínica e tempo de realização.">Descrever tratamentos prévios, resposta clínica e tempo de realização.</textarea></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">Parte 03 - Exame físico do ombro</div>
+  <div class="section-body">
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>1. Inspeção geral / postura</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="inspecao"><button class="btnopt">Sem deformidades aparentes</button><button class="btnopt">Atitude antálgica</button><button class="btnopt">Assimetria de cintura escapular</button><button class="btnopt">Hipotrofia deltoide</button><button class="btnopt">Hipotrofia supra/infraespinal</button><button class="btnopt">Equimose / edema</button><button class="btnopt">Deformidade em tecla de piano</button><button class="btnopt">Sinal do cabide / deformidade pós-luxação</button></div>
+      <label>Observações da inspeção</label><textarea data-obs="inspecao" data-suggestion="Ex.: ombro direito sem edema, sem equimose, com discreta atitude antálgica.">Ex.: ombro direito sem edema, sem equimose, com discreta atitude antálgica.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>2. Exame da escápula</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="escapula"><button class="btnopt">Ritmo escapulotorácico preservado</button><button class="btnopt">Discinesia escapular</button><button class="btnopt">Escápula alada</button><button class="btnopt">Assimetria escapular</button><button class="btnopt">Protração escapular</button><button class="btnopt">Teste de assistência escapular melhora a dor</button><button class="btnopt">Teste de retração escapular melhora força/dor</button><button class="btnopt">Dor periescapular à palpação</button></div>
+      <label>Observações da escápula</label><textarea data-obs="escapula" data-suggestion="Ex.: presença/ausência de discinesia escapular durante elevação ativa; descrever se melhora com assistência escapular.">Ex.: presença/ausência de discinesia escapular durante elevação ativa; descrever se melhora com assistência escapular.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>3. Acromioclavicular</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="ac"><button class="btnopt">AC indolor</button><button class="btnopt">Dor à palpação da AC</button><button class="btnopt">Cross-body adduction negativo</button><button class="btnopt">Cross-body adduction positivo</button><button class="btnopt">O'Brien com dor superior/AC</button><button class="btnopt">Shear test AC negativo</button><button class="btnopt">Shear test AC positivo</button><button class="btnopt">Crepitação AC</button></div>
+      <label>Observações acromioclaviculares</label><textarea data-obs="ac" data-suggestion="Ex.: dor localizada na articulação acromioclavicular, exacerbada por adução horizontal.">Ex.: dor localizada na articulação acromioclavicular, exacerbada por adução horizontal.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>4. Luxação acromioclavicular</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="luxac"><button class="btnopt">Sem sinais de luxação AC</button><button class="btnopt">Deformidade em tecla de piano</button><button class="btnopt">Sinal da tecla positivo</button><button class="btnopt">Sinal da tecla negativo</button><button class="btnopt">Instabilidade horizontal</button><button class="btnopt">Dor ao estresse AC</button><button class="btnopt">Suspeita Rockwood I/II</button><button class="btnopt">Suspeita Rockwood III</button><button class="btnopt">Suspeita Rockwood IV/V/VI</button></div>
+      <label>Observações sobre luxação AC</label><textarea data-obs="luxac" data-suggestion="Ex.: queda sobre ombro com deformidade superior da clavícula distal e dor ao estresse acromioclavicular.">Ex.: queda sobre ombro com deformidade superior da clavícula distal e dor ao estresse acromioclavicular.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>5. Mobilidade</span><span>−</span></div><div class="subbody">
+      <div class="smalltitle">Mobilidade ativa/passiva</div>
+      <div class="grid" data-group="mobilidade"><button class="btnopt">Mobilidade preservada</button><button class="btnopt">Elevação ativa preservada</button><button class="btnopt">Elevação ativa limitada/dolorosa</button><button class="btnopt">Elevação passiva preservada</button><button class="btnopt">Elevação passiva limitada</button><button class="btnopt">Abdução dolorosa</button><button class="btnopt">Rotação externa preservada</button><button class="btnopt">Rotação externa limitada</button><button class="btnopt">Rotação interna preservada</button><button class="btnopt">Rotação interna limitada</button><button class="btnopt">Rigidez capsular</button><button class="btnopt">Arco doloroso 60–120°</button></div>
+      <label>Medidas / observações de mobilidade</label><textarea data-obs="mobilidade" data-suggestion="Ex.: elevação ativa [ ]°, passiva [ ]°; RE [ ]°; RI até [nível vertebral]; dor no arco médio.">Ex.: elevação ativa [ ]°, passiva [ ]°; RE [ ]°; RI até [nível vertebral]; dor no arco médio.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>6. Manguito rotador</span><span>−</span></div><div class="subbody">
+      <div class="smalltitle">Supraespinal / impacto</div>
+      <div class="grid" data-group="manguito1"><button class="btnopt">Jobe negativo</button><button class="btnopt">Jobe positivo/doloroso</button><button class="btnopt">Jobe com fraqueza</button><button class="btnopt">Hawkins-Kennedy negativo</button><button class="btnopt">Hawkins-Kennedy positivo</button><button class="btnopt">Neer negativo</button><button class="btnopt">Neer positivo</button><button class="btnopt">Drop arm negativo</button><button class="btnopt">Drop arm positivo</button></div>
+      <div class="smalltitle">Infraespinal / redondo menor</div>
+      <div class="grid" data-group="manguito2"><button class="btnopt">Patte negativo</button><button class="btnopt">Patte positivo/doloroso</button><button class="btnopt">Patte com fraqueza</button><button class="btnopt">External rotation lag sign negativo</button><button class="btnopt">External rotation lag sign positivo</button><button class="btnopt">Hornblower negativo</button><button class="btnopt">Hornblower positivo</button></div>
+      <div class="smalltitle">Subescapular</div>
+      <div class="grid" data-group="manguito3"><button class="btnopt">Lift-off negativo</button><button class="btnopt">Lift-off positivo</button><button class="btnopt">Belly-press negativo</button><button class="btnopt">Belly-press positivo</button><button class="btnopt">Bear-hug negativo</button><button class="btnopt">Bear-hug positivo</button><button class="btnopt">Internal rotation lag sign negativo</button><button class="btnopt">Internal rotation lag sign positivo</button></div>
+      <label>Observações do manguito rotador</label><textarea data-obs="manguito" data-suggestion="Ex.: dor e/ou fraqueza em Jobe; testes para subescapular sem alterações; sem pseudoparalisia.">Ex.: dor e/ou fraqueza em Jobe; testes para subescapular sem alterações; sem pseudoparalisia.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>7. Bíceps / complexo labral superior</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="biceps"><button class="btnopt">Sulco bicipital indolor</button><button class="btnopt">Dor no sulco bicipital</button><button class="btnopt">Speed negativo</button><button class="btnopt">Speed positivo</button><button class="btnopt">Yergason negativo</button><button class="btnopt">Yergason positivo</button><button class="btnopt">O'Brien negativo</button><button class="btnopt">O'Brien positivo</button><button class="btnopt">Popeye ausente</button><button class="btnopt">Deformidade de Popeye</button><button class="btnopt">Estalido doloroso anterior</button></div>
+      <label>Observações do bíceps/labrum</label><textarea data-obs="biceps" data-suggestion="Ex.: dor localizada no sulco bicipital, exacerbada por Speed/Yergason.">Ex.: dor localizada no sulco bicipital, exacerbada por Speed/Yergason.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>8. Instabilidade glenoumeral</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="instab"><button class="btnopt">Sem sinais de instabilidade glenoumeral</button><button class="btnopt">Apreensão anterior negativa</button><button class="btnopt">Apreensão anterior positiva</button><button class="btnopt">Relocation test negativo</button><button class="btnopt">Relocation test positivo</button><button class="btnopt">Surprise/release test negativo</button><button class="btnopt">Surprise/release test positivo</button><button class="btnopt">Load and shift negativo</button><button class="btnopt">Load and shift positivo</button><button class="btnopt">Sulcus sign negativo</button><button class="btnopt">Sulcus sign positivo</button><button class="btnopt">Instabilidade posterior suspeita</button><button class="btnopt">Jerk test negativo</button><button class="btnopt">Jerk test positivo</button><button class="btnopt">Kim test negativo</button><button class="btnopt">Kim test positivo</button></div>
+      <label>Observações da instabilidade glenoumeral</label><textarea data-obs="instab" data-suggestion="Ex.: apreensão em abdução e rotação externa, com melhora ao relocation test.">Ex.: apreensão em abdução e rotação externa, com melhora ao relocation test.</textarea>
+    </div></div>
+
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>9. Exame neurológico e vascular</span><span>−</span></div><div class="subbody">
+      <div class="grid" data-group="neurovasc"><button class="btnopt">Força preservada em MMSS</button><button class="btnopt">Sensibilidade preservada</button><button class="btnopt">Reflexos preservados</button><button class="btnopt">Déficit motor</button><button class="btnopt">Alteração sensitiva</button><button class="btnopt">Pulsos presentes</button><button class="btnopt">Perfusão distal preservada</button><button class="btnopt">Sinais cervicais associados</button></div>
+      <label>Observações neurológicas/vasculares</label><textarea data-obs="neurovasc" data-suggestion="Ex.: força, sensibilidade e perfusão distal preservadas; sem déficit neurológico focal ao exame.">Ex.: força, sensibilidade e perfusão distal preservadas; sem déficit neurológico focal ao exame.</textarea>
+    </div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">Parte 04 - Exames complementares, hipótese e conduta</div>
+  <div class="section-body">
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>1. Exames complementares</span><span>−</span></div><div class="subbody"><div class="grid" data-group="exames"><button class="btnopt">Solicitado radiografias do ombro</button><button class="btnopt">Solicitado radiografias com Zanca / axilar / escapular Y</button><button class="btnopt">Solicitado ultrassonografia</button><button class="btnopt">Solicitado ressonância magnética</button><button class="btnopt">Solicitado artro-RM</button><button class="btnopt">Solicitado tomografia computadorizada</button><button class="btnopt">Solicitado exames laboratoriais</button></div><label>Observações dos exames</label><textarea data-obs="exames" data-suggestion="Ex.: solicitar radiografias AP verdadeiro, perfil escapular e axilar; RM para avaliação do manguito/labrum conforme hipótese.">Ex.: solicitar radiografias AP verdadeiro, perfil escapular e axilar; RM para avaliação do manguito/labrum conforme hipótese.</textarea></div></div>
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>2. Hipótese diagnóstica</span><span>−</span></div><div class="subbody"><textarea data-field="hipotese" placeholder="Ex.: tendinopatia/lesão do manguito rotador; síndrome do impacto; capsulite adesiva; artropatia AC; instabilidade glenoumeral; luxação AC..." style="min-height:80px"></textarea></div></div>
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>3. Medicações prescritas</span><span>−</span></div><div class="subbody"><div class="grid" data-group="medpresc"><button class="btnopt">Analgésicos</button><button class="btnopt">AINEs</button><button class="btnopt">Relaxante muscular</button><button class="btnopt">Tópicos</button><button class="btnopt">Neuromoduladores</button></div><label>Observações das medicações</label><textarea data-obs="medpresc" data-suggestion="Ex.: prescrever conforme tolerância, contraindicações e perfil clínico do paciente.">Ex.: prescrever conforme tolerância, contraindicações e perfil clínico do paciente.</textarea></div></div>
+    <div class="subsection"><div class="subhead" onclick="toggleBox(this)"><span>4. Terapias / conduta</span><span>−</span></div><div class="subbody"><div class="grid" data-group="conduta"><button class="btnopt">Orientações ergonômicas</button><button class="btnopt">Modificação de atividades</button><button class="btnopt">Evitar atividades acima da cabeça</button><button class="btnopt">Crioterapia / termoterapia</button><button class="btnopt">Encaminhado à fisioterapia</button><button class="btnopt">Fortalecimento escapular e manguito</button><button class="btnopt">Ganho de mobilidade</button><button class="btnopt">Infiltração</button><button class="btnopt">Imobilização tipo tipoia</button><button class="btnopt">Encaminhado à cirurgia</button><button class="btnopt">Retorno com exames</button></div><label>Observações da conduta</label><textarea data-obs="conduta" data-suggestion="Ex.: fisioterapia com analgesia, mobilidade, controle escapular e fortalecimento progressivo do manguito rotador.">Ex.: fisioterapia com analgesia, mobilidade, controle escapular e fortalecimento progressivo do manguito rotador.</textarea></div></div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="action" onclick="gerarEvolucao()">Gerar evolução</button>
+  <button class="action secondary" onclick="copiarEvolucao()">Copiar</button>
+  <button class="action danger" onclick="limparTudo()">Limpar</button>
+</div>
+<section class="section"><div class="section-title">Evolução gerada</div><div class="section-body"><div id="output" class="output">A evolução aparecerá aqui.</div></div></section>
+</main>
+<script>
+function toggleBox(el){const body=el.nextElementSibling; const sym=el.querySelector('span:last-child'); if(body.style.display==='none'){body.style.display='block';sym.textContent='−'}else{body.style.display='none';sym.textContent='+'}}
+document.querySelectorAll('.btnopt').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('active')));
+function selected(group){return Array.from(document.querySelectorAll(`[data-group="${group}"] .btnopt.active`)).map(b=>b.textContent.trim())}
+function obs(key){const el=document.querySelector(`[data-obs="${key}"]`); if(!el) return ''; const v=el.value.trim(); const sug=(el.dataset.suggestion||'').trim(); return v && v!==sug ? v : ''}
+function field(key){const el=document.querySelector(`[data-field="${key}"]`); return el?el.value.trim():''}
+function phraseList(arr){if(!arr.length)return ''; if(arr.length===1)return arr[0].toLowerCase(); return arr.slice(0,-1).map(x=>x.toLowerCase()).join(', ')+' e '+arr[arr.length-1].toLowerCase()}
+function addLine(lines,title,items,extra){let vals=[...items]; if(extra) vals.push(extra); if(vals.length) lines.push(`- ${title}: ${vals.join('; ')}.`)}
+function gerarEvolucao(){
+ const out=[];
+ const an=[];
+ const q=selected('queixa'), tempo=field('tempo'), ini=selected('inicio'), sint=selected('sintomas'), mel=selected('melhora'), pior=selected('piora'), red=selected('redflags');
+ let p='Paciente em avaliação ortopédica por quadro relacionado ao ombro';
+ if(q.length) p += ', com '+phraseList(q);
+ if(tempo) p += ', com tempo de evolução de '+tempo;
+ if(ini.length) p += '. Refere início '+phraseList(ini);
+ if(sint.length) p += ', associado a '+phraseList(sint);
+ if(mel.length) p += '. Relata melhora com '+phraseList(mel);
+ if(pior.length) p += ' e piora com '+phraseList(pior);
+ if(red.length) p += '. Na pesquisa de sinais de alerta: '+phraseList(red);
+ p += '.';
+ an.push(p);
+ ['queixa','inicio','sintomas','fatores','redflags'].forEach(k=>{const o=obs(k); if(o) an.push(o)});
+ out.push('ANAMNESE\n'+an.join(' '));
+ const ant=[];
+ addLine(ant,'Alergias medicamentosas/corantes',selected('alergias'),obs('alergias'));
+ addLine(ant,'Comorbidades',selected('comorbidades'),obs('comorbidades'));
+ addLine(ant,'Medicamentos em uso',selected('medicamentos'),obs('medicamentos'));
+ addLine(ant,'Cirurgias prévias',selected('cirurgias'),obs('cirurgias'));
+ addLine(ant,'Tratamentos prévios',selected('tratprev'),obs('tratprev'));
+ if(ant.length) out.push('ANTECEDENTES E TRATAMENTOS PRÉVIOS\n'+ant.join('\n'));
+ const ex=[];
+ addLine(ex,'Inspeção geral/postura',selected('inspecao'),obs('inspecao'));
+ addLine(ex,'Escápula',selected('escapula'),obs('escapula'));
+ addLine(ex,'Acromioclavicular',selected('ac'),obs('ac'));
+ addLine(ex,'Luxação acromioclavicular',selected('luxac'),obs('luxac'));
+ addLine(ex,'Mobilidade',selected('mobilidade'),obs('mobilidade'));
+ addLine(ex,'Manguito rotador - supraespinal/impacto',selected('manguito1'),null);
+ addLine(ex,'Manguito rotador - infraespinal/redondo menor',selected('manguito2'),null);
+ addLine(ex,'Manguito rotador - subescapular',selected('manguito3'),obs('manguito'));
+ addLine(ex,'Bíceps/complexo labral superior',selected('biceps'),obs('biceps'));
+ addLine(ex,'Instabilidade glenoumeral',selected('instab'),obs('instab'));
+ addLine(ex,'Neurológico/vascular',selected('neurovasc'),obs('neurovasc'));
+ if(ex.length) out.push('EXAME FÍSICO\n'+ex.join('\n'));
+ const exames=[]; addLine(exames,'Exames complementares',selected('exames'),obs('exames')); if(exames.length) out.push('EXAMES COMPLEMENTARES\n'+exames.join('\n'));
+ const hip=field('hipotese'); if(hip) out.push('HIPÓTESE DIAGNÓSTICA\n- '+hip);
+ const cond=[]; addLine(cond,'Medicações prescritas',selected('medpresc'),obs('medpresc')); addLine(cond,'Conduta/terapias',selected('conduta'),obs('conduta')); if(cond.length) out.push('CONDUTA\n'+cond.join('\n'));
+ document.getElementById('output').textContent=out.length?out.join('\n\n'):'Nenhum item selecionado/preenchido.';
+}
+function copiarEvolucao(){const txt=document.getElementById('output').textContent; navigator.clipboard.writeText(txt).then(()=>alert('Evolução copiada.')).catch(()=>alert('Não foi possível copiar automaticamente.'))}
+function limparTudo(){document.querySelectorAll('.btnopt.active').forEach(b=>b.classList.remove('active'));document.querySelectorAll('input,textarea').forEach(el=>{el.value=el.dataset.suggestion||''});document.getElementById('output').textContent='A evolução aparecerá aqui.'}
+</script>
+</body>
+</html>
